@@ -78,7 +78,7 @@
 
   <!-- Botão Flutuante do WhatsApp se configurado -->
   <% if (settings && settings.whatsapp) { %>
-    <a href="https://wa.me/<%= settings.whatsapp.replace(/\D/g, '') %>?text=Olá!%20Gostaria%20de%20tirar%20uma%20dúvida%20sobre%20a%20loja%20Vista%20Bem." target="_blank" rel="noopener" class="whatsapp-float-btn" style="position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 999px; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4); z-index: 99;" aria-label="Atendimento via WhatsApp">
+    <a href="<%= whatsappUrl(settings.whatsapp, 'Olá! Gostaria de tirar uma dúvida sobre a loja Vista Bem.') %>" target="_blank" rel="noopener" class="whatsapp-float-btn" style="position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 999px; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4); z-index: 99;" aria-label="Atendimento via WhatsApp">
       <%- icon('whatsapp', 28) %>
     </a>
   <% } %>

@@ -26,7 +26,7 @@
           <div class="feature-icon-wrapper"><%- icon('whatsapp', 20) %></div>
           <div>
             <strong style="display: block; font-size: 0.95rem;">WhatsApp</strong>
-            <a href="https://wa.me/<%= settings.whatsapp.replace(/\D/g, '') %>" target="_blank" rel="noopener" style="font-size: 0.9rem; color: var(--purple-700); font-weight: 700;">
+            <a href="<%= whatsappUrl(settings.whatsapp) %>" target="_blank" rel="noopener" style="font-size: 0.9rem; color: var(--purple-700); font-weight: 700;">
               <%= settings.whatsapp %>
             </a>
           </div>

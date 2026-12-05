@@ -90,4 +90,19 @@ function installments(value, max = 6, minParcel = 30) {
   return { n, value: value / n };
 }
 
-module.exports = { icon, GOOGLE_ICON, money, date, dateTime, STATUS_CLASS, installments };
+/**
+ * Gera URL wa.me garantindo o DDI 55 (Brasil) quando ausente.
+ */
+function whatsappUrl(phone, text = '') {
+  let digits = String(phone || '').replace(/\D/g, '');
+  if (!digits) {
+    return text ? `https://wa.me/?text=${encodeURIComponent(text)}` : 'https://wa.me/';
+  }
+  if (digits.length === 10 || digits.length === 11) {
+    digits = `55${digits}`;
+  }
+  const base = `https://wa.me/${digits}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+module.exports = { icon, GOOGLE_ICON, money, date, dateTime, STATUS_CLASS, installments, whatsappUrl };

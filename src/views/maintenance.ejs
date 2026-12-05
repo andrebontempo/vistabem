@@ -348,10 +348,10 @@
       <div class="contact-title">Deseja atendimento exclusivo ou tirar dúvidas?</div>
       <div class="contact-buttons">
         <% 
-          const cleanPhone = (typeof whatsapp !== 'undefined' && whatsapp) ? whatsapp.replace(/\D/g, '') : '';
-          const waUrl = cleanPhone 
-            ? `https://wa.me/55${cleanPhone}?text=${encodeURIComponent('Olá! Gostaria de informações sobre as coleções da loja Vista Bem.')}` 
-            : 'https://wa.me/?text=' + encodeURIComponent('Olá! Gostaria de informações sobre a loja Vista Bem.');
+          const waText = (typeof whatsapp !== 'undefined' && whatsapp)
+            ? 'Olá! Gostaria de informações sobre as peças da loja Vista Bem.'
+            : 'Olá! Gostaria de informações sobre a loja Vista Bem.';
+          const waUrl = whatsappUrl(typeof whatsapp !== 'undefined' ? whatsapp : '', waText);
           const instaUrl = (typeof instagram !== 'undefined' && instagram && instagram.trim() !== '') 
             ? instagram 
             : 'https://instagram.com';
