@@ -5,10 +5,12 @@
   <nav style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;" aria-label="Navegação estrutural">
     <a href="/">Início</a> &rsaquo;
     <% if (currentCategory) { %>
-      <a href="/loja">Coleções</a> &rsaquo;
+      <a href="/loja">Todas as Peças</a> &rsaquo;
       <span style="color: var(--purple-700); font-weight: 600;"><%= currentCategory.name %></span>
+    <% } else if (typeof isNewArrivalsPage !== 'undefined' && isNewArrivalsPage) { %>
+      <span style="color: var(--purple-700); font-weight: 600;">Novidades</span>
     <% } else { %>
-      <span style="color: var(--purple-700); font-weight: 600;">Todas as Coleções</span>
+      <span style="color: var(--purple-700); font-weight: 600;">Todas as Peças</span>
     <% } %>
   </nav>
 
@@ -16,7 +18,7 @@
   <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
     <div>
       <h1 style="font-size: 2.2rem; margin-bottom: 6px;">
-        <%= currentCategory ? currentCategory.name : selectedFilters.q ? `Resultados para "${selectedFilters.q}"` : 'Todas as Peças' %>
+        <%= currentCategory ? currentCategory.name : (typeof isNewArrivalsPage !== 'undefined' && isNewArrivalsPage) ? 'Novidades' : selectedFilters.q ? `Resultados para "${selectedFilters.q}"` : 'Todas as Peças' %>
       </h1>
       <p style="color: var(--text-muted); font-size: 0.95rem;">
         <%= totalProducts %> <%= totalProducts === 1 ? 'produto encontrado' : 'produtos encontrados' %>
@@ -43,7 +45,7 @@
     <aside class="catalog-sidebar">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <h3 style="font-size: 1.15rem;">Filtros</h3>
-        <a href="/loja" style="font-size: 0.82rem; color: var(--purple-600); font-weight: 600;">Limpar</a>
+        <a href="<%= (typeof isNewArrivalsPage !== 'undefined' && isNewArrivalsPage) ? '/novidades' : '/loja' %>" style="font-size: 0.82rem; color: var(--purple-600); font-weight: 600;">Limpar</a>
       </div>
 
       <!-- Categorias -->

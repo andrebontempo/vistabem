@@ -47,7 +47,12 @@ exports.getCatalog = async (req, res, next) => {
     const skip = (pageNum - 1) * limit;
 
     const filter = { active: true };
+    const isNewArrivalsPage = req.path === '/novidades';
     let currentCategory = null;
+
+    if (isNewArrivalsPage) {
+      filter.isNewArrival = true;
+    }
 
     if (categoria) {
       currentCategory = await Category.findOne({ slug: categoria, active: true }).lean();
@@ -101,9 +106,16 @@ exports.getCatalog = async (req, res, next) => {
     const totalPages = Math.ceil(totalProducts / limit) || 1;
 
     res.render('shop/catalog', {
-      title: currentCategory ? `${currentCategory.name} — Vista Bem` : q ? `Busca por "${q}" — Vista Bem` : 'Coleções e Produtos — Vista Bem',
+      title: currentCategory
+        ? `${currentCategory.name} — Vista Bem`
+        : isNewArrivalsPage
+          ? 'Novidades — Vista Bem'
+          : q
+            ? `Busca por "${q}" — Vista Bem`
+            : 'Todas as Peças — Vista Bem',
       products,
       currentCategory,
+      isNewArrivalsPage,
       availableCategories,
       totalProducts,
       currentPage: Math.max(1, parseInt(page, 10)),

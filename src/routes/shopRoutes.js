@@ -6,6 +6,7 @@ const { honeypot, formLimiter } = require('../middleware/security');
 // Home & Catálogo
 router.get('/', shopController.getHome);
 router.get('/loja', shopController.getCatalog);
+router.get('/novidades', shopController.getCatalog);
 router.get('/categoria/:categoria', shopController.getCatalog);
 router.get('/busca', shopController.getCatalog);
 
