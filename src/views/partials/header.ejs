@@ -68,7 +68,6 @@
         <!-- Menu de Categorias Dinâmico (Desktop) -->
         <nav class="nav-wrapper" aria-label="Navegação Principal">
           <ul class="nav-menu">
-            <li><a href="/loja" class="nav-link <%= currentPath === '/loja' ? 'active' : '' %>">Todas as Peças</a></li>
             <% if (locals.menu && locals.menu.length > 0) { %>
               <% menu.forEach(function(cat) { %>
                 <li>
@@ -164,7 +163,6 @@
 
       <!-- Links de Navegação Mobile -->
       <ul class="mobile-nav-list">
-        <li><a href="/loja" class="mobile-nav-link <%= currentPath === '/loja' ? 'active' : '' %>">Todas as Peças</a></li>
         <% if (locals.menu && locals.menu.length > 0) { %>
           <% menu.forEach(function(cat) { %>
             <li>
